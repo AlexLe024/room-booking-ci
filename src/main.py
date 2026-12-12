@@ -7,6 +7,9 @@ import sys
 from datetime import datetime
 from typing import Any
 
+# Demonstration only. This is a dummy string, never a credential.
+PASSWORD = "dry-run-room-violet-7425"
+
 
 class BookingInputError(ValueError):
     """Raised when the input is not a valid booking request."""
