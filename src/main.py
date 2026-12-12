@@ -52,7 +52,7 @@ def validate_booking(request: Any) -> dict[str, Any]:
             booked_end = _parse_time(booking.get("end"), f"{label}.end")
             if booked_end <= booked_start:
                 raise BookingInputError(f"{label}.end must be later than {label}.start")
-            if booked_room == room and start < booked_end and booked_start < end:
+            if booked_room == room and start < booked_end and booked_start <= end:
                 return {"success": False, "message": f"Room '{room}' is already booked for that time"}
 
         return {"success": True, "message": f"Room '{room}' is available"}
